@@ -38,11 +38,7 @@ router.post("/add", async (req, res) => {
   try {
     const { dataName, name, social, rank, competition, date, edu } = req.body; // here you have to add the dataName which is where you want to save the data in the json files you have, here i store the name of the dataName from the UI (User interface - Front end) 
 
-    // Generate a random unique ID
-    // this is a package you have to install
-    const uniqueID = uuid.v4();
     const newData = {
-      id: uniqueID,
       social,
       name,
       rank,
