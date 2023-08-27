@@ -1,7 +1,3 @@
-# jsonVerse
-
-jsonVerse is a lightweight JSON-based database package for Node.js. It provides a simple interface to store, retrieve, and manage data using JSON files.
-
 ## Installation
 
 To install jsonVerse, use the following command:
