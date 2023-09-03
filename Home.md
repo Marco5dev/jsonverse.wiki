@@ -49,9 +49,9 @@ app.get("/", async (req, res) => {
 To add data, use the following code:
 
 ```javascript
-router.post("/add", async (req, res) => {
+app.post("/add", async (req, res) => {
   try {
-    const { dataName, name, social, rank, competition, date, edu } = req.body;
+    const { dataName, name, social, rank, competition, date, edu, password } = req.body;
     const newData = {
       social,
       name,
@@ -59,6 +59,7 @@ router.post("/add", async (req, res) => {
       competition,
       date,
       edu,
+      password: db.encryptData(password, "Your-Secret-Key"),
     };
     await db.addData(dataName, newData);
     // ... (redirect or response)
@@ -73,12 +74,14 @@ router.post("/add", async (req, res) => {
 Retrieve data by its ID with this code:
 
 ```javascript
-router.get("/:id", async (req, res) => {
+app.get("/:id", async (req, res) => {
   const id = req.params.id;
   try {
     const result = await db.findDataById(id);
     if (result) {
       // ... (rendering logic)
+      // remember if the retreved data contained encrypted data to use
+      // db.decryptData(encryptedData, secretKey)
     } else {
       // ... (not found logic)
     }
@@ -93,7 +96,7 @@ router.get("/:id", async (req, res) => {
 Delete data by its ID using this code:
 
 ```javascript
-router.delete("/:id", async (req, res) => {
+app.delete("/:id", async (req, res) => {
   const id = req.params.id;
   try {
     await db.deleteDataById(id);
@@ -127,6 +130,43 @@ app.post("/edit/:id", async (req, res) => {
     // ... (error handling)
   }
 });
+```
+
+### Encrypt/Decrypt
+
+```js
+// Encrypt
+db.encryptData(data, secretKey)
+```
+
+```js
+// Decrypt
+db.decryptData(encryptedData, secretKey)
+```
+
+### Backup
+
+backup the data json files you want by the dataName in Backup folder in Data Folder (the package create it automatically)
+
+```js
+db.createDataBackup(dataName) // the name of the data file you want to backup
+```
+
+### Restore Backup
+
+Restore the backedup data json files you want by the dataName in Backup folder in Data Folder (the package create it automatically)
+
+```js
+db.restoreDataFromBackup(dataName, backupFileName) // the name of the data file you want to backup and the name of the backedup file you will get the name after backing up
+```
+
+### Delete Backup
+
+Delete the backedup data json files you want by the dataName in Backup folder in Data Folder (the package create it automatically)
+
+```js
+db.cleanupOldBackups(dataName, retentionDays) // the name of the data file you want to backup and the time you want to delete the files since then
+// like i have backups from the day before i will but the date with YYYYMMDDHHMMss
 ```
 
 ## Conclusion
