@@ -5,26 +5,32 @@ The `allData` command is used to retrieve all data from all data stores managed 
 ## Syntax
 
 ```javascript
-jsonverse.allData()
+jsonverse.allData();
 ```
 
 ## Example Usage (With Promises)
 
 ```javascript
-const Jsonverse = require('jsonverse'); // Import the jsonverse package
-const jsonverse = new Jsonverse('./data'); // Initialize jsonverse with data folder path
+const Jsonverse = require("jsonverse"); // Import the jsonverse package
+// Initialize the JSONDatabase instance
+const db = new Jsonverse({
+  dataFolderPath: "./MyData", // data directory
+  logFolderPath: "./MyLogs", // logs directory
+  activateLogs: true, // to enable the logs set this value to true
+});
 
 // Fetch all data from all data stores using promises
-jsonverse.allData()
+jsonverse
+  .allData()
   .then((allData) => {
     if (allData.length > 0) {
-      console.log('All data retrieved successfully:', allData);
+      console.log("All data retrieved successfully:", allData);
     } else {
-      console.log('No data found in any data store.');
+      console.log("No data found in any data store.");
     }
   })
   .catch((error) => {
-    console.error('Error retrieving all data:', error);
+    console.error("Error retrieving all data:", error);
   });
 ```
 
@@ -33,18 +39,18 @@ In this example, we create an instance of the `jsonverse` class and use the `all
 ## Example Usage (Without Promises)
 
 ```javascript
-const Jsonverse = require('jsonverse'); // Import the jsonverse package
-const jsonverse = new Jsonverse('./data'); // Initialize jsonverse with data folder path
+const Jsonverse = require("jsonverse"); // Import the jsonverse package
+const jsonverse = new Jsonverse("./data"); // Initialize jsonverse with data folder path
 
 // Fetch all data from all data stores using a callback function
 jsonverse.allData((error, allData) => {
   if (error) {
-    console.error('Error retrieving all data:', error);
+    console.error("Error retrieving all data:", error);
   } else {
     if (allData.length > 0) {
-      console.log('All data retrieved successfully:', allData);
+      console.log("All data retrieved successfully:", allData);
     } else {
-      console.log('No data found in any data store.');
+      console.log("No data found in any data store.");
     }
   }
 });

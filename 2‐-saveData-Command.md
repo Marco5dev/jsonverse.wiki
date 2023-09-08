@@ -15,7 +15,12 @@ jsonverse.saveData(dataName, newData)
 
 ```javascript
 const Jsonverse = require('jsonverse'); // Import the jsonverse package
-const jsonverse = new Jsonverse('./data'); // Initialize jsonverse with data folder path
+// Initialize the JSONDatabase instance
+const db = new Jsonverse({
+  dataFolderPath: "./MyData", // data directory
+  logFolderPath: "./MyLogs", // logs directory
+  activateLogs: true, // to enable the logs set this value to true
+});
 
 // Define a sample data object to add
 const newData = {

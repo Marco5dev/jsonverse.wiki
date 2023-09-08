@@ -5,7 +5,7 @@ The `editByID` command is used to update data in a database managed by the `json
 ## Syntax
 
 ```javascript
-jsonverse.editByID(id, updatedData)
+jsonverse.editByID(id, updatedData);
 ```
 
 - `id` (string): The unique identifier of the data item you want to edit.
@@ -14,25 +14,31 @@ jsonverse.editByID(id, updatedData)
 ## Example Usage (With Promises)
 
 ```javascript
-const Jsonverse = require('jsonverse'); // Import the jsonverse package
-const jsonverse = new Jsonverse('./data'); // Initialize jsonverse with data folder path
+const Jsonverse = require("jsonverse"); // Import the jsonverse package
+// Initialize the JSONDatabase instance
+const db = new Jsonverse({
+  dataFolderPath: "./MyData", // data directory
+  logFolderPath: "./MyLogs", // logs directory
+  activateLogs: true, // to enable the logs set this value to true
+});
 
 // Define the ID of the data item to edit
-const itemIdToEdit = '12345'; // Replace with the actual ID
+const itemIdToEdit = "12345"; // Replace with the actual ID
 
 // Define the updated data
 const updatedData = {
-  name: 'Updated Name',
-  age: 35
+  name: "Updated Name",
+  age: 35,
 };
 
 // Edit the data item with the specified ID using promises
-jsonverse.editByID(itemIdToEdit, updatedData)
+jsonverse
+  .editByID(itemIdToEdit, updatedData)
   .then(() => {
-    console.log('Data item edited successfully.');
+    console.log("Data item edited successfully.");
   })
   .catch((error) => {
-    console.error('Error editing data:', error);
+    console.error("Error editing data:", error);
   });
 ```
 
@@ -41,24 +47,24 @@ In this example, we create an instance of the `jsonverse` class and use the `edi
 ## Example Usage (Without Promises)
 
 ```javascript
-const Jsonverse = require('jsonverse'); // Import the jsonverse package
-const jsonverse = new Jsonverse('./data'); // Initialize jsonverse with data folder path
+const Jsonverse = require("jsonverse"); // Import the jsonverse package
+const jsonverse = new Jsonverse("./data"); // Initialize jsonverse with data folder path
 
 // Define the ID of the data item to edit
-const itemIdToEdit = '12345'; // Replace with the actual ID
+const itemIdToEdit = "12345"; // Replace with the actual ID
 
 // Define the updated data
 const updatedData = {
-  name: 'Updated Name',
-  age: 35
+  name: "Updated Name",
+  age: 35,
 };
 
 // Edit the data item with the specified ID using a callback function
 jsonverse.editByID(itemIdToEdit, updatedData, (error) => {
   if (error) {
-    console.error('Error editing data:', error);
+    console.error("Error editing data:", error);
   } else {
-    console.log('Data item edited successfully.');
+    console.log("Data item edited successfully.");
   }
 });
 ```

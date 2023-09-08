@@ -1,4 +1,5 @@
 # Getting Started with jsonverse
+
 Welcome to jsonverse, a powerful data management package for Node.js! This guide will walk you through the essential steps to get started with jsonverse in your Node.js project.
 
 ## Installation
@@ -16,7 +17,7 @@ This command will download and install the jsonverse package in your project dir
 After installing jsonverse, you can import it into your Node.js application using the following code:
 
 ```javascript
-const Jsonverse = require('jsonverse');
+const Jsonverse = require("jsonverse");
 ```
 
 This line imports the jsonverse package and makes its functionalities available in your application.
@@ -26,7 +27,12 @@ This line imports the jsonverse package and makes its functionalities available 
 To use jsonverse, you need to initialize it with a data folder path. This folder will be used to store your data files. Here's how you can initialize jsonverse:
 
 ```javascript
-const jsonverse = new Jsonverse('./data'); // Replace './data' with your desired data folder path
+// Initialize the JSONDatabase instance
+const db = new Jsonverse({
+  dataFolderPath: "./MyData", // data directory
+  logFolderPath: "./MyLogs", // logs directory
+  activateLogs: true, // to enable the logs set this value to true
+});
 ```
 
 In the code above, you create a new instance of jsonverse with the specified data folder path.
@@ -36,8 +42,8 @@ In the code above, you create a new instance of jsonverse with the specified dat
 With jsonverse, you can easily create data stores and add data to them using the `saveData` method. Here's an example:
 
 ```javascript
-const newData = { name: 'John Doe', age: 30 };
-jsonverse.saveData('userData', newData);
+const newData = { name: "John Doe", age: 30 };
+jsonverse.saveData("userData", newData);
 ```
 
 In this example, you create a new data store named 'userData' and add the 'newData' object to it.
@@ -47,7 +53,7 @@ In this example, you create a new data store named 'userData' and add the 'newDa
 You can read data from a data store using the `readData` method. It returns an array of data objects. For example:
 
 ```javascript
-const userData = jsonverse.readData('userData');
+const userData = jsonverse.readData("userData");
 console.log(userData);
 ```
 
@@ -59,7 +65,7 @@ To update data in a data store, you can use methods like `editByID` or `writeDat
 
 ```javascript
 const updatedData = { age: 31 };
-jsonverse.editByID('userData', 'your-item-id', updatedData);
+jsonverse.editByID("userData", "your-item-id", updatedData);
 ```
 
 In this code, you update an item in the 'userData' store with the specified ID.
@@ -69,7 +75,7 @@ In this code, you update an item in the 'userData' store with the specified ID.
 To remove data from a data store, you can use the `delByID` method. For example:
 
 ```javascript
-jsonverse.delByID('userData', 'your-item-id');
+jsonverse.delByID("userData", "your-item-id");
 ```
 
 The `delByID` method deletes an item with the specified ID from the 'userData' store.

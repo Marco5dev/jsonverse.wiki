@@ -5,7 +5,7 @@ The `readData` command is used to retrieve data from a database managed by the `
 ## Syntax
 
 ```javascript
-jsonverse.readData(dataName)
+jsonverse.readData(dataName);
 ```
 
 - `dataName` (string): The name or identifier of the data store you want to read from.
@@ -13,23 +13,29 @@ jsonverse.readData(dataName)
 ## Example Usage (With Promises)
 
 ```javascript
-const Jsonverse = require('jsonverse'); // Import the jsonverse package
-const jsonverse = new Jsonverse('./data'); // Initialize jsonverse with data folder path
+const Jsonverse = require("jsonverse"); // Import the jsonverse package
+// Initialize the JSONDatabase instance
+const db = new Jsonverse({
+  dataFolderPath: "./MyData", // data directory
+  logFolderPath: "./MyLogs", // logs directory
+  activateLogs: true, // to enable the logs set this value to true
+});
 
 // Define the name of the data store to read from
-const dataStoreName = 'exampleData'; // Replace with the actual data store name
+const dataStoreName = "exampleData"; // Replace with the actual data store name
 
 // Read data from the specified data store using promises
-jsonverse.readData(dataStoreName)
+jsonverse
+  .readData(dataStoreName)
   .then((data) => {
     if (data) {
-      console.log('Data read successfully:', data);
+      console.log("Data read successfully:", data);
     } else {
-      console.log('Data store is empty or does not exist.');
+      console.log("Data store is empty or does not exist.");
     }
   })
   .catch((error) => {
-    console.error('Error reading data:', error);
+    console.error("Error reading data:", error);
   });
 ```
 
@@ -38,21 +44,21 @@ In this example, we create an instance of the `jsonverse` class and use the `rea
 ## Example Usage (Without Promises)
 
 ```javascript
-const Jsonverse = require('jsonverse'); // Import the jsonverse package
-const jsonverse = new Jsonverse('./data'); // Initialize jsonverse with data folder path
+const Jsonverse = require("jsonverse"); // Import the jsonverse package
+const jsonverse = new Jsonverse("./data"); // Initialize jsonverse with data folder path
 
 // Define the name of the data store to read from
-const dataStoreName = 'exampleData'; // Replace with the actual data store name
+const dataStoreName = "exampleData"; // Replace with the actual data store name
 
 // Read data from the specified data store using a callback function
 jsonverse.readData(dataStoreName, (error, data) => {
   if (error) {
-    console.error('Error reading data:', error);
+    console.error("Error reading data:", error);
   } else {
     if (data) {
-      console.log('Data read successfully:', data);
+      console.log("Data read successfully:", data);
     } else {
-      console.log('Data store is empty or does not exist.');
+      console.log("Data store is empty or does not exist.");
     }
   }
 });

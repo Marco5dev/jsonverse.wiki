@@ -5,7 +5,7 @@ The `findByID` command is used to retrieve data from a database managed by the `
 ## Syntax
 
 ```javascript
-jsonverse.findByID(id)
+jsonverse.findByID(id);
 ```
 
 - `id` (string): The unique identifier of the data item you want to find.
@@ -13,23 +13,29 @@ jsonverse.findByID(id)
 ## Example Usage (With Promises)
 
 ```javascript
-const Jsonverse = require('jsonverse'); // Import the jsonverse package
-const jsonverse = new Jsonverse('./data'); // Initialize jsonverse with data folder path
+const Jsonverse = require("jsonverse"); // Import the jsonverse package
+// Initialize the JSONDatabase instance
+const db = new Jsonverse({
+  dataFolderPath: "./MyData", // data directory
+  logFolderPath: "./MyLogs", // logs directory
+  activateLogs: true, // to enable the logs set this value to true
+});
 
 // Define the ID of the data item to find
-const itemIdToFind = '12345'; // Replace with the actual ID
+const itemIdToFind = "12345"; // Replace with the actual ID
 
 // Find the data item with the specified ID using promises
-jsonverse.findByID(itemIdToFind)
+jsonverse
+  .findByID(itemIdToFind)
   .then((dataItem) => {
     if (dataItem) {
-      console.log('Data item found:', dataItem);
+      console.log("Data item found:", dataItem);
     } else {
-      console.log('Data item not found.');
+      console.log("Data item not found.");
     }
   })
   .catch((error) => {
-    console.error('Error finding data:', error);
+    console.error("Error finding data:", error);
   });
 ```
 
@@ -38,21 +44,21 @@ In this example, we create an instance of the `jsonverse` class and use the `fin
 ## Example Usage (Without Promises)
 
 ```javascript
-const Jsonverse = require('jsonverse'); // Import the jsonverse package
-const jsonverse = new Jsonverse('./data'); // Initialize jsonverse with data folder path
+const Jsonverse = require("jsonverse"); // Import the jsonverse package
+const jsonverse = new Jsonverse("./data"); // Initialize jsonverse with data folder path
 
 // Define the ID of the data item to find
-const itemIdToFind = '12345'; // Replace with the actual ID
+const itemIdToFind = "12345"; // Replace with the actual ID
 
 // Find the data item with the specified ID using a callback function
 jsonverse.findByID(itemIdToFind, (error, dataItem) => {
   if (error) {
-    console.error('Error finding data:', error);
+    console.error("Error finding data:", error);
   } else {
     if (dataItem) {
-      console.log('Data item found:', dataItem);
+      console.log("Data item found:", dataItem);
     } else {
-      console.log('Data item not found.');
+      console.log("Data item not found.");
     }
   }
 });

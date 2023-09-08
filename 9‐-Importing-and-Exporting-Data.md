@@ -5,7 +5,7 @@ The `importData` method allows you to import data from external files (e.g., JSO
 ## Import Syntax
 
 ```javascript
-jsonverse.importData(dataName, format, filePath)
+jsonverse.importData(dataName, format, filePath);
 ```
 
 - `dataName` (string): The name or identifier of the data store to which you want to import data.
@@ -15,37 +15,43 @@ jsonverse.importData(dataName, format, filePath)
 ### Example Usage (With Promises)
 
 ```javascript
-const Jsonverse = require('jsonverse'); // Import the jsonverse package
-const jsonverse = new Jsonverse('./data'); // Initialize jsonverse with data folder path
+const Jsonverse = require("jsonverse"); // Import the jsonverse package
+// Initialize the JSONDatabase instance
+const db = new Jsonverse({
+  dataFolderPath: "./MyData", // data directory
+  logFolderPath: "./MyLogs", // logs directory
+  activateLogs: true, // to enable the logs set this value to true
+});
 
 // Import data from an external JSON file using promises
-const dataName = 'exampleData';
-const format = 'json';
-const filePath = 'data.json'; // Replace with the path to your JSON file
-jsonverse.importData(dataName, format, filePath)
+const dataName = "exampleData";
+const format = "json";
+const filePath = "data.json"; // Replace with the path to your JSON file
+jsonverse
+  .importData(dataName, format, filePath)
   .then(() => {
-    console.log('Data imported successfully.');
+    console.log("Data imported successfully.");
   })
   .catch((error) => {
-    console.error('Error importing data:', error);
+    console.error("Error importing data:", error);
   });
 ```
 
 ### Example Usage (Without Promises)
 
 ```javascript
-const Jsonverse = require('jsonverse'); // Import the jsonverse package
-const jsonverse = new Jsonverse('./data'); // Initialize jsonverse with data folder path
+const Jsonverse = require("jsonverse"); // Import the jsonverse package
+const jsonverse = new Jsonverse("./data"); // Initialize jsonverse with data folder path
 
 // Import data from an external JSON file using a callback function
-const dataName = 'exampleData';
-const format = 'json';
-const filePath = 'data.json'; // Replace with the path to your JSON file
+const dataName = "exampleData";
+const format = "json";
+const filePath = "data.json"; // Replace with the path to your JSON file
 jsonverse.importData(dataName, format, filePath, (error) => {
   if (error) {
-    console.error('Error importing data:', error);
+    console.error("Error importing data:", error);
   } else {
-    console.log('Data imported successfully.');
+    console.log("Data imported successfully.");
   }
 });
 ```
@@ -55,7 +61,7 @@ The `exportData` method allows you to export data from a specified data store to
 ## Export Syntax
 
 ```javascript
-jsonverse.exportData(dataName, format)
+jsonverse.exportData(dataName, format);
 ```
 
 - `dataName` (string): The name or identifier of the data store from which you want to export data.
@@ -64,35 +70,36 @@ jsonverse.exportData(dataName, format)
 ### Example Usage (With Promises)
 
 ```javascript
-const Jsonverse = require('jsonverse'); // Import the jsonverse package
-const jsonverse = new Jsonverse('./data'); // Initialize jsonverse with data folder path
+const Jsonverse = require("jsonverse"); // Import the jsonverse package
+const jsonverse = new Jsonverse("./data"); // Initialize jsonverse with data folder path
 
 // Export data from a specified data store to an external JSON file using promises
-const dataName = 'exampleData';
-const format = 'json';
-jsonverse.exportData(dataName, format)
+const dataName = "exampleData";
+const format = "json";
+jsonverse
+  .exportData(dataName, format)
   .then(() => {
-    console.log('Data exported successfully.');
+    console.log("Data exported successfully.");
   })
   .catch((error) => {
-    console.error('Error exporting data:', error);
+    console.error("Error exporting data:", error);
   });
 ```
 
 ### Example Usage (Without Promises)
 
 ```javascript
-const Jsonverse = require('jsonverse'); // Import the jsonverse package
-const jsonverse = new Jsonverse('./data'); // Initialize jsonverse with data folder path
+const Jsonverse = require("jsonverse"); // Import the jsonverse package
+const jsonverse = new Jsonverse("./data"); // Initialize jsonverse with data folder path
 
 // Export data from a specified data store to an external JSON file using a callback function
-const dataName = 'exampleData';
-const format = 'json';
+const dataName = "exampleData";
+const format = "json";
 jsonverse.exportData(dataName, format, (error) => {
   if (error) {
-    console.error('Error exporting data:', error);
+    console.error("Error exporting data:", error);
   } else {
-    console.log('Data exported successfully.');
+    console.log("Data exported successfully.");
   }
 });
 ```
